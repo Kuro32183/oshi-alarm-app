@@ -56,6 +56,22 @@ React Nativeは使用しない。
 - OS標準機能の再現・利用は、可能な限り公式フレームワーク
   （VisionKit, CallKit, PhotoKit等）の公開APIを使うこと
 
+## CI/CD・ビルド環境方針
+
+- **ローカル開発環境**: macOS Monterey 12.7.6 / Xcode 14.2 固定。他プロジェクトとの
+  依存関係によりOSアップデートは最終手段とし、当面は行わない
+- **通常の実装・実機テスト**: ローカル環境（Xcode 14.2）で行う。iOS 16 SDK時点で
+  VisionKit/CallKit等の必要APIは利用可能なため、ロジック実装・動作確認はローカルで
+  完結できる
+- **提出ビルド（本命）**: Xcode Cloud（Apple公式CI）を使用。2026年4月28日以降、
+  App Store Connectへの提出は Xcode 26 以降 / iOS 26 SDK以降でのビルドが必須と
+  なっており、ローカルのXcode 14.2では提出ビルドを作成できないため
+- **提出ビルド（予備）**: GitHub Actions（`macos-latest`ランナー）。Xcode Cloud側で
+  問題が発生した場合、または無料枠（月25コンピュート時間）を使い切った場合の
+  代替経路として温存する。普段は稼働させない
+- Apple Developer Program（年間契約）への加入がXcode Cloud・実機配布・
+  App Store提出の前提条件。未加入の場合は別途対応が必要
+
 ## 絶対禁止事項（dev-constitution本体の絶対規則に追加）
 
 1. `.pbxproj`ファイルを直接編集しない。ファイルはClaude Codeが作成し、Xcodeへの

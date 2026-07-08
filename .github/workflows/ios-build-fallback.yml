@@ -1,0 +1,14 @@
+name: iOS Build Fallback (Xcode Cloud予備)
+
+# 普段は稼働させない。Xcode Cloud側で問題が発生した場合、または
+# 無料枠を使い切った場合の代替経路として手動実行のみを想定する。
+# CLAUDE.md の「CI/CD・ビルド環境方針」参照。
+on:
+  workflow_dispatch:
+
+jobs:
+  check-xcode-version:
+    runs-on: macos-latest
+    steps:
+      - name: Check Xcode version
+        run: xcodebuild -version
